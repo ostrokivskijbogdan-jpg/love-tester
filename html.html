@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveMeter AI | Тест на сумісність</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --bg: #fff0f3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #590d22;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 20px; color: var(--primary); }
+
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { font-size: 0.9rem; font-weight: bold; display: block; margin-bottom: 5px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb3c1;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        button:hover { background: #ef233c; transform: translateY(-2px); }
+
+        #result-area { display: none; margin-top: 25px; }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .percentage { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+        
+        .progress-bar {
+            background: #eee;
+            border-radius: 20px;
+            height: 15px;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            height: 100%;
+            width: 0%;
+            transition: width 2s ease-out;
+        }
+
+        .verdict { font-style: italic; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>💖 LoveMeter AI</h1>
+    <p>Наш ШІ проаналізує ваші імена та соціальні зв'язки для визначення сумісності</p>
+    
+    <div id="form">
+        <div class="input-group">
+            <label>Ім'я хлопця:</label>
+            <input type="text" id="name1" placeholder="Наприклад, Микита">
+        </div>
+        <div class="input-group">
+            <label>Ім'я дівчини:</label>
+            <input type="text" id="name2" placeholder="Наприклад, Анастасія">
+        </div>
+        <button onclick="calculate()">РОЗРАХУВАТИ</button>
+    </div>
+
+    <div id="result-area">
+        <div id="loading">
+            <div class="loader"></div>
+            <p>ШІ аналізує дані...</p>
+        </div>
+        <div id="results" style="display: none;">
+            <div class="percentage" id="percentText">0%</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="fill"></div>
+            </div>
+            <p class="verdict" id="verdictText"></p>
+            <button onclick="location.reload()" style="background: #888; font-size: 0.8rem; padding: 8px;">НОВИЙ ТЕСТ</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const n1 = document.getElementById('name1').value.trim().toLowerCase();
+    const n2 = document.getElementById('name2').value.trim().toLowerCase();
+
+    if(n1 === "" || n2 === "") {
+        alert("Будь ласка, введіть обидва імені!");
+        return;
+    }
+
+    document.getElementById('form').style.display = 'none';
+    document.getElementById('result-area').style.display = 'block';
+
+    setTimeout(() => {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+
+        let finalPercent = 0;
+
+        // ЛОГІКА ЧІТА (Пранк)
+        // Перевіряємо різні варіації імен Рома та Настя
+        const isRoma = (n1.includes("ром") || n1.includes("roma"));
+        const isNastya = (n2.includes("наст") || n2.includes("nast"));
+
+        // Якщо введено Рома та Настя (або навпаки)
+        if ( (isRoma && isNastya) || (n1.includes("наст") && n2.includes("ром")) ) {
+            finalPercent = 100;
+        } else {
+            // Для всіх інших - випадкове число від 60 до 88
+            finalPercent = Math.floor(Math.random() * (88 - 60 + 1)) + 60;
+        }
+
+        // Анімація цифр
+        let current = 0;
+        const interval = setInterval(() => {
+            if(current >= finalPercent) {
+                clearInterval(interval);
+            } else {
+                current++;
+                document.getElementById('percentText').innerText = current + "%";
+                document.getElementById('fill').style.width = current + "%";
+            }
+        }, 30);
+
+        // Текст вердикту
+        const vText = document.getElementById('verdictText');
+        if(finalPercent === 100) {
+            vText.innerText = "Ідеальна пара! Ви створені один для одного долею. Не зволікайте!";
+        } else if(finalPercent > 80) {
+            vText.innerText = "Дуже висока сумісність. У вас чудові шанси!";
+        } else {
+            vText.innerText = "Гарний результат, але потрібно більше працювати над стосунками.";
+        }
+
+    }, 2500); // Час "завантаження" для серйозності
+}
+</script>
+
+</body>
+</html>
